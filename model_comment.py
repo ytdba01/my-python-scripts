@@ -1,7 +1,5 @@
 import math
-
 from torch import nn as nn
-
 from util.logconf import logging
 
 # 設置日誌記錄器
@@ -10,11 +8,8 @@ log = logging.getLogger(__name__)
 # log.setLevel(logging.INFO)
 log.setLevel(logging.DEBUG)
 
-
 class LunaModel(nn.Module):
-    """
-    用於 LUNA 數據集結節分類的 3D 卷積神經網絡模型。
-    """
+    """    用於 LUNA 數據集結節分類的 3D 卷積神經網絡模型。"""
     def __init__(self, in_channels=1, conv_channels=8):
         super().__init__()
 
@@ -58,7 +53,6 @@ class LunaModel(nn.Module):
                     nn.init.normal_(m.bias, -bound, bound)
 
 
-
     def forward(self, input_batch):
         """
         定義模型的前向傳播過程。
@@ -84,7 +78,6 @@ class LunaModel(nn.Module):
 
         # 返回 logits 和經過 softmax 處理的概率
         return linear_output, self.head_softmax(linear_output)
-
 
 class LunaBlock(nn.Module):
     """
